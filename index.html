@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TopUp Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<!-- NAVBAR -->
+<nav class="bg-gray-800 p-4 flex justify-between">
+  <h1 class="text-xl font-bold text-green-400">TopUpStore</h1>
+  <div class="space-x-4">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('produk')">Produk</button>
+    <button onclick="showPage('login')">Admin</button>
+  </div>
+</nav>
+
+<!-- LANDING PAGE -->
+<section id="home" class="p-10">
+  <h2 class="text-4xl font-bold mb-4">Top Up Game Murah & Cepat ⚡</h2>
+  <p class="text-gray-400 mb-6">MLBB, Free Fire, Roblox, dll.</p>
+  <button onclick="showPage('produk')" class="bg-green-500 px-6 py-2 rounded">
+    Lihat Produk
+  </button>
+</section>
+
+<!-- PRODUK -->
+<section id="produk" class="hidden p-10">
+  <h2 class="text-3xl mb-6">Daftar Produk</h2>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-gray-800 p-4 rounded">
+      <h3>MLBB 86 Diamond</h3>
+      <p class="text-green-400">Rp 20.000</p>
+      <button onclick="beli('MLBB 86')" class="mt-2 bg-green-500 px-3 py-1 rounded">Beli</button>
+    </div>
+
+    <div class="bg-gray-800 p-4 rounded">
+      <h3>Free Fire 70 Diamond</h3>
+      <p class="text-green-400">Rp 10.000</p>
+      <button onclick="beli('FF 70')" class="mt-2 bg-green-500 px-3 py-1 rounded">Beli</button>
+    </div>
+
+    <div class="bg-gray-800 p-4 rounded">
+      <h3>Robux 80</h3>
+      <p class="text-green-400">Rp 15.000</p>
+      <button onclick="beli('Robux 80')" class="mt-2 bg-green-500 px-3 py-1 rounded">Beli</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN ADMIN -->
+<section id="login" class="hidden p-10">
+  <h2 class="text-3xl mb-4">Login Admin</h2>
+  <input id="user" type="text" placeholder="Username" class="block mb-2 p-2 text-black">
+  <input id="pass" type="password" placeholder="Password" class="block mb-4 p-2 text-black">
+  <button onclick="login()" class="bg-green-500 px-4 py-2 rounded">Login</button>
+</section>
+
+<!-- DASHBOARD ADMIN -->
+<section id="admin" class="hidden p-10">
+  <h2 class="text-3xl mb-6">Dashboard Admin</h2>
+
+  <!-- TRANSAKSI -->
+  <h3 class="text-xl mb-2">Transaksi Masuk</h3>
+  <div id="transaksiList" class="space-y-2"></div>
+</section>
+
+<script>
+let transaksi = [];
+
+function showPage(page) {
+  document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function beli(nama) {
+  let data = {
+    produk: nama,
+    status: "Pending"
+  };
+  transaksi.push(data);
+  alert("Pesanan masuk!");
+}
+
+function login() {
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  if(u === "admin" && p === "123") {
+    showPage("admin");
+    renderTransaksi();
+  } else {
+    alert("Login gagal");
+  }
+}
+
+function renderTransaksi() {
+  let list = document.getElementById("transaksiList");
+  list.innerHTML = "";
+
+  transaksi.forEach((t, i) => {
+    list.innerHTML += `
+      <div class="bg-gray-800 p-3 rounded flex justify-between">
+        <div>
+          ${t.produk} - <span class="text-yellow-400">${t.status}</span>
+        </div>
+        <button onclick="approve(${i})" class="bg-green-500 px-2 rounded">Approve</button>
+      </div>
+    `;
+  });
+}
+
+function approve(i) {
+  transaksi[i].status = "Sukses";
+  renderTransaksi();
+}
+</script>
+
+</body>
+</html>
